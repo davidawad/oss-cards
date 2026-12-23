@@ -1,0 +1,8 @@
+name: pool_room
+description: "A pool table for people, CPUs, phones and agents: turns, settings, looks."
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {pool_core: any, pool_ai: any, game_config: any, game_room: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

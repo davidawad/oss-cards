@@ -252,6 +252,17 @@ abstract class GameShell<G extends Hosted> extends Shell {
         seed);
   }
 
+  /// What players bring besides a face. Chips unless the game says otherwise.
+  Gear get gear => const ChipGear();
+
+  /// The code of what the player in chair [i] brings: their own if they have
+  /// picked one, otherwise one made up.
+  String gearOf(int i) {
+    if (gear is ChipGear) return '${chipOf(i)}';
+    final own = i == 0 ? config.get<String>(gear.key) : chair(i).chip;
+    return own.isNotEmpty ? own : gear.made(crew, i);
+  }
+
   ChipSpec chipOf(int i) {
     final own = i == 0 ? config.get<String>('play.chip') : chair(i).chip;
     final made = ChipSpec.made(crew + i * 977);
@@ -298,15 +309,15 @@ abstract class GameShell<G extends Hosted> extends Shell {
         for (var i = 0; i < seatCount; i++)
           i == 0
               ? SeatPlan(nameOf(0), SeatKind.human,
-                  avatar: '${avatarOf(0)}', chip: '${chipOf(0)}')
+                  avatar: '${avatarOf(0)}', chip: gearOf(0))
               : switch (chair(i).kind) {
                   ChairKind.open => null,
                   ChairKind.shared => SeatPlan(nameOf(i), SeatKind.human,
-                      avatar: '${avatarOf(i)}', chip: '${chipOf(i)}'),
+                      avatar: '${avatarOf(i)}', chip: gearOf(i)),
                   ChairKind.cpu => SeatPlan(nameOf(i), SeatKind.cpu,
                       settings: cpuSettings(i),
                       avatar: '${avatarOf(i)}',
-                      chip: '${chipOf(i)}'),
+                      chip: gearOf(i)),
                 }
       ];
 
@@ -864,11 +875,9 @@ class _LobbyPageState extends State<LobbyPage> {
                   : app.avatarOf(i),
               name: name,
               size: 40),
-      chip: c.open && !guest
+      badge: c.open && !guest
           ? null
-          : guest
-              ? ChipSpec.parse(plan!.chip, seed: seedOf(name))
-              : app.chipOf(i),
+          : app.gear.face(guest ? plan!.chip : app.gearOf(i), 24),
       name: name,
       about: about,
       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
@@ -886,11 +895,11 @@ class _Line extends StatelessWidget {
       required this.name,
       required this.about,
       required this.onTap,
-      this.chip,
+      this.badge,
       this.onRemove});
   final Widget picture;
   final String name, about;
-  final ChipSpec? chip;
+  final Widget? badge;
   final VoidCallback onTap;
   final VoidCallback? onRemove;
 
@@ -923,9 +932,9 @@ class _Line extends StatelessWidget {
                       Text(about, style: TextStyle(color: s.dim, fontSize: 13)),
                     ]),
               ),
-              if (chip != null) ...[
+              if (badge != null) ...[
                 const SizedBox(width: 8),
-                ChipFace(chip!, size: 24),
+                badge!,
                 const SizedBox(width: 4),
               ],
               if (onRemove != null)
@@ -1002,9 +1011,10 @@ class _MyChair extends StatelessWidget {
             LookRow(
               name: app.nameOf(0),
               avatar: app.avatarOf(0),
-              chip: app.chipOf(0),
+              gear: app.gear,
+              gearCode: app.gearOf(0),
               onAvatar: (a) => app.set('play.avatar', '$a'),
-              onChip: (c) => app.set('play.chip', '$c'),
+              onGear: (c) => app.set(app.gear.key, c),
             ),
             const SizedBox(height: 14),
             _NameField(app.nameOf(0), (t) => app.set('play.name', t),
@@ -1117,11 +1127,12 @@ class ChairPage extends StatelessWidget {
                   LookRow(
                     name: app.nameOf(i),
                     avatar: app.avatarOf(i),
-                    chip: app.chipOf(i),
+                    gear: app.gear,
+                    gearCode: app.gearOf(i),
                     onAvatar: (a) =>
                         app.setChair(i, app.chair(i).copy(avatar: '$a')),
-                    onChip: (c) =>
-                        app.setChair(i, app.chair(i).copy(chip: '$c')),
+                    onGear: (c) =>
+                        app.setChair(i, app.chair(i).copy(chip: c)),
                   ),
                   const SizedBox(height: 14),
                   _NameField(chair.name,

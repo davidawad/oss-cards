@@ -1,0 +1,16 @@
+A free pool game that works with no connection, no account, no ads and no real money.
+
+Play eight ball, nine ball or just knock balls about, against CPU players of every strength, on one phone passed between friends, or on two phones on the same network.
+
+The physics are real: balls roll, slide and spin, so top spin makes the cue ball follow, back spin draws it back, and side spin bends its way off a cushion. Aim with a line that shows where the cue ball and the ball it hits will go, then pull the bar for power.
+
+Make it yours:
+
+* A locker of cues, tables and sets of balls: pick from the shelf or build your own from woods, patterns, inlays, grips, cloths, rails, pockets, floors and colours, down to the hex code
+* Cue trails and charms, engraved names, nine kinds of table cloth, eight kinds of rail
+* Seven foot, eight foot and nine foot tables, pockets as roomy or as tight as you like
+* Powerups (power shot, extra spin, wide pockets, long sight) that stay off unless you turn them on, so the game can be pure
+* Hints from a strong player, a shot clock, call-the-eight or not, ball in hand anywhere or behind the line
+* Every game kept in your results, with pots, runs, fouls and scratches
+
+There are no ads, no tracking and no purchases. The network is used only when you host or join a table nearby.

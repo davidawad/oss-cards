@@ -44,9 +44,11 @@ class Sounds {
     }
   }
 
-  void play(String event) {
-    final c = _config(), s = sampleFor(c, event), level = levelForSound(c, event);
-    if (s != null && level > 0) _play(s, level);
+  /// Plays what [event] is set to. [gain] scales it, for sounds that depend on
+  /// how hard something happened.
+  void play(String event, {double gain = 1}) {
+    final c = _config(), s = sampleFor(c, event), level = levelForSound(c, event) * gain;
+    if (s != null && level > 0) _play(s, level.clamp(0.0, 1.0));
   }
 
   /// Plays a sample as it would sound for an event, to choose by ear.

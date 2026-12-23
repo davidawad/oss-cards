@@ -163,6 +163,44 @@ const Map<String, List<Line>> remarks = {
     (1, 'The market has spoken, and it likes me.'),
     (2, 'I counted cards. You counted sheep.'),
   ],
+  // Pool: the speaker pots, misses or scratches; someone else does.
+  'pot': [
+    (0, 'In it goes.'), (0, 'That one was kind to me.'), (0, 'Nicely rolled.'), //
+    (1, 'Called it.'),
+    (1, 'Pocket, meet ball.'),
+    (1, 'I was aiming for that. Probably.'),
+    (1, 'Gravity helped.'),
+    (2, 'Do not blink, you might miss the rest.'),
+    (2, 'That is how it is done.'),
+  ],
+  'miss': [
+    (0, 'Just wide.'), (0, 'I heard it rattle.'), (0, 'Unlucky.'), //
+    (1, 'The pocket moved.'),
+    (1, 'That table is crooked.'),
+    (1, 'I was testing the cushion.'),
+    (1, 'My cue needs a word with me.'),
+    (2, 'Somebody chalked the wrong end.'),
+  ],
+  'scratch': [
+    (0, 'Oops. The white one.'), (0, 'That ball has a mind of its own.'), //
+    (1, 'I meant to give you a gift.'),
+    (1, 'The cue ball wanted a holiday.'),
+    (1, 'Scratch. It happens to the best of us. Often to me.'),
+    (2, 'Enjoy the ball in hand. Do not get used to it.'),
+  ],
+  'youFoul': [
+    (0, 'Ball in hand for me, thank you, {them}.'), //
+    (1, 'A gift from {them}. How kind.'),
+    (1, 'Careful, {them}. Fouls are habit forming.'),
+    (1, 'Thank you for the free move, {them}.'),
+    (2, 'Foul, {them}. You make it look easy.'),
+  ],
+  'youPot': [
+    (0, 'Good shot, {them}.'), (0, 'Nicely done, {them}.'), //
+    (1, 'Lucky roll, {them}.'),
+    (1, 'Even {them} gets one.'),
+    (2, 'The table is being generous to you, {them}.'),
+  ],
   'roundLose': [
     (0, 'I had the wrong suit all along.'), //
     (1, 'I bought the top. Again.'),

@@ -14,6 +14,7 @@
 | `packages/poker_room` | The poker table, its own actions and settings. |
 | `packages/figgie_*`, `apps/figgie` | Figgie, built the same way. See `apps/figgie/README.md`. |
 | `fdroid`, `apps/*/fastlane` | What the F-Droid listings are built from. |
+| `packages/pool_core`, `pool_ai`, `pool_room`, `apps/pool` | Pool, built the same way: physics and rules, CPU players, the table, the app. |
 | `apps/poker` | The app. Draws from `TableState` alone, so local and remote tables look the same. |
 
 ## Rules of the codebase
@@ -51,6 +52,21 @@ Open a chair in the app, or run `just table`. Then `POST /api/<action>` or MCP a
 `info`, `join` (room code, returns a token), `state` (long-polls with `after` and `wait_ms`), `act`, `study`,
 `history`, `settings`, `leave`. Host actions need the host key and the `agents.admin` setting, which only the app can
 turn on. Traffic is plain HTTP: play on a network you trust.
+
+## Pool
+
+- **Physics** (`pool_core/lib/src/physics.dart`): metres and seconds. Each ball has a velocity and a spin (`wx`, `wy` roll it, `wz` is
+  side spin). The cloth slides then rolls it, balls swap speed along the line between them, and cushions give back less speed the
+  harder they are hit, and grip side spin. Steps shrink as balls speed up so nothing passes through anything. The constants are in
+  `Cloth` and are fixed, so a shot plays the same everywhere. `dart run bin/bench.dart` times it: a break takes about a millisecond.
+- **Rules** (`game.dart`): eight ball, nine ball and free play, one `PoolGame` the table owns. `shoot` plays the stroke and judges it.
+- **CPU players** (`pool_ai`): they try shots out on a copy of the game, so they obey the rules they are judged by. A level is a `Skill`:
+  aim and power error, shots weighed, position play, spin, safety, mistakes. `dart run bin/arena.dart` plays levels against each other.
+- **Looks** (`pool_room/lib/src/look.dart`): cues, tables and sets of balls are short text codes, so a cue travels with its seat and a look can
+  be shared in a message. Nothing there changes how the game plays. The painters are in `apps/pool/lib/paint`.
+- **Playback**: the table decides each shot and sends the shot with the balls as they were; every screen plays it again with the same
+  code. Sounds come from the replay's events.
+- `tool/make_pool_sounds.py` makes the sounds, and `tool/make_pool_icons.sh` the icons.
 
 ## Solver
 

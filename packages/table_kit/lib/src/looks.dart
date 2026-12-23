@@ -8,20 +8,62 @@ import 'chips.dart';
 import 'colour_picker.dart';
 import 'skin.dart';
 
-/// A player's portrait and chip, each a button that opens its editor.
+/// What a player brings to the table besides a face: poker chips, a pool cue.
+/// It travels with the seat as a short text code.
+abstract class Gear {
+  const Gear();
+
+  /// Its name on the button, and the setting that holds this player's own.
+  String get label;
+  String get key;
+
+  /// A made-up one for chair [i] at a table whose crew number is [crew].
+  String made(int crew, int i);
+
+  /// A small picture of it.
+  Widget face(String code, double size);
+
+  /// Opens its editor; [to] hears every change.
+  Future<void> edit(BuildContext context, String code, void Function(String) to);
+}
+
+/// Poker chips, as in every game before pool.
+class ChipGear extends Gear {
+  const ChipGear();
+  @override
+  String get label => 'Chips';
+  @override
+  String get key => 'play.chip';
+  @override
+  String made(int crew, int i) => '${ChipSpec.made(crew + i * 977)}';
+  @override
+  Widget face(String code, double size) =>
+      ChipFace(ChipSpec.parse(code, seed: 0), size: size);
+  @override
+  Future<void> edit(BuildContext context, String code, void Function(String) to) =>
+      showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          showDragHandle: true,
+          builder: (_) => _ChipSheet(ChipSpec.parse(code, seed: 0), (c) => to('$c')));
+}
+
+/// A player's portrait and gear, each a button that opens its editor.
 class LookRow extends StatelessWidget {
   const LookRow(
       {super.key,
       required this.name,
       required this.avatar,
-      required this.chip,
+      required this.gear,
+      required this.gearCode,
       required this.onAvatar,
-      required this.onChip});
+      required this.onGear});
   final String name;
   final AvatarSpec avatar;
-  final ChipSpec chip;
+  final Gear gear;
+  final String gearCode;
   final void Function(AvatarSpec) onAvatar;
-  final void Function(ChipSpec) onChip;
+  final void Function(String) onGear;
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +95,8 @@ class LookRow extends StatelessWidget {
       side('Avatar', Avatar(avatar, name: name, size: 72),
           () => sheet(_AvatarSheet(name, avatar, onAvatar))),
       const SizedBox(width: 10),
-      side('Chips', ChipFace(chip, size: 72),
-          () => sheet(_ChipSheet(chip, onChip))),
+      side(gear.label, gear.face(gearCode, 72),
+          () => gear.edit(context, gearCode, onGear)),
     ]);
   }
 }

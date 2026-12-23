@@ -64,6 +64,20 @@ const Map<String, (String, int)> soundSamples = {
   'retroSell': ('Retro down', 1),
   'retroTrade': ('Retro blip', 1),
   'retroError': ('Retro buzz', 1),
+  'poolClick': ('Ball click', 3),
+  'poolClack': ('Hard clack', 2),
+  'poolCrack': ('The break', 1),
+  'poolRail': ('Cushion', 2),
+  'poolPocket': ('Pocket drop', 2),
+  'poolCue': ('Cue tap', 2),
+  'poolSet': ('Ball set down', 1),
+  'softClick': ('Soft click', 1),
+  'softThud': ('Soft thud', 1),
+  'softDrop': ('Soft drop', 1),
+  'retroClick': ('Retro click', 1),
+  'retroThud': ('Retro thud', 1),
+  'retroDrop': ('Retro drop', 1),
+  'retroCue': ('Retro tap', 1),
 };
 
 /// Ready-made choices for every event. An event a set leaves out is silent.
@@ -77,6 +91,9 @@ const Map<String, (String, Map<String, String>)> soundSets = {
       'start': 'shuffle', 'bell': 'woodBell', 'tick': 'woodTick',
       'buy': 'chime', 'sell': 'chipsStack', 'trade': 'chipLay',
       'refused': 'woodError',
+      'cue': 'poolCue', 'break': 'poolCrack', 'hit': 'poolClick', 'hitHard': 'poolClack',
+      'rail': 'poolRail', 'pocket': 'poolPocket', 'place': 'poolSet', 'foul': 'woodError',
+      'lose': 'softError',
     }
   ),
   'soft': (
@@ -88,6 +105,9 @@ const Map<String, (String, Map<String, String>)> soundSets = {
       'start': 'softStart', 'bell': 'softBell', 'tick': 'softTick',
       'buy': 'softBuy', 'sell': 'softSell', 'trade': 'softTrade',
       'refused': 'softError',
+      'cue': 'softClick', 'break': 'softThud', 'hit': 'softClick', 'hitHard': 'softThud',
+      'rail': 'softThud', 'pocket': 'softDrop', 'place': 'softKnock', 'foul': 'softError',
+      'lose': 'softError',
     }
   ),
   'retro': (
@@ -99,6 +119,9 @@ const Map<String, (String, Map<String, String>)> soundSets = {
       'start': 'retroStart', 'bell': 'retroBell', 'tick': 'retroTick',
       'buy': 'retroBuy', 'sell': 'retroSell', 'trade': 'retroTrade',
       'refused': 'retroError',
+      'cue': 'retroCue', 'break': 'retroThud', 'hit': 'retroClick', 'hitHard': 'retroClick',
+      'rail': 'retroThud', 'pocket': 'retroDrop', 'place': 'retroKnock', 'foul': 'retroError',
+      'lose': 'retroError',
     }
   ),
   'few': (
@@ -106,6 +129,7 @@ const Map<String, (String, Map<String, String>)> soundSets = {
     {
       'turn': 'woodTurn', 'win': 'chipsStack', 'bell': 'woodBell', //
       'buy': 'chime', 'sell': 'chipsStack', 'refused': 'woodError',
+      'pocket': 'poolPocket', 'foul': 'woodError', 'lose': 'softError',
     }
   ),
 };

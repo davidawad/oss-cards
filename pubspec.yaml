@@ -15,3 +15,7 @@ workspace:
   - packages/figgie_ai
   - packages/figgie_room
   - apps/figgie
+  - packages/pool_core
+  - packages/pool_ai
+  - packages/pool_room
+  - apps/pool

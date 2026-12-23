@@ -133,7 +133,7 @@ class App extends GameShell<Game> {
   @override
   Future<Game> connect(String address, String code) async => Game(
       await RemoteLink.join(address, code, config.get('play.name'),
-          avatar: '${avatarOf(0)}', chip: '${chipOf(0)}'));
+          avatar: '${avatarOf(0)}', chip: gearOf(0)));
   @override
   RoomActions actionsFor(Game g) => figgieActions(g.table!);
   @override

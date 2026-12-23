@@ -1,0 +1,8 @@
+name: pool_ai
+description: "CPU pool players that pick a shot and play it with a little human error."
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {pool_core: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

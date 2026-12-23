@@ -5,3 +5,6 @@ chime, ding, glass, question, bong, click, buzz, fanfare):
   Fetched, trimmed and levelled by tool/get_sounds.sh.
 
 Synthetic sounds (names starting wood, soft or retro): made by tool/make_sounds.py, also released as CC0.
+
+Pool sounds (names starting pool, softClick, softThud, softDrop, retroClick, retroThud, retroDrop, retroCue): made by
+tool/make_pool_sounds.py, also released as CC0.
