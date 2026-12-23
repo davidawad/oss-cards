@@ -1,0 +1,8 @@
+name: game_room
+description: Lets phones and agents join a table over HTTP and MCP. Shared by every game.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {game_config: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

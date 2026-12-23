@@ -1,0 +1,8 @@
+name: poker_ai
+description: Offline solver, equities, ranges and CPU players.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {poker_core: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

@@ -1,0 +1,8 @@
+name: poker_room
+description: A table that seats humans, CPUs, phones and agents through one interface.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {poker_core: any, poker_ai: any, game_config: any, game_room: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

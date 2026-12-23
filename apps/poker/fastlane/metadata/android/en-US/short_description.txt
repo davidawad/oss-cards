@@ -1,0 +1,1 @@
+Hold'em and Omaha against CPUs and friends, offline, with a solver

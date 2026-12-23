@@ -1,0 +1,14 @@
+A quiet, good-looking poker table that works with no connection, no account and no real money.
+
+Play Texas hold'em, short deck, Omaha or five-card Omaha against CPU players with their own styles and strengths, pass one phone around, or join other phones on the same network.
+
+Then go as deep as you like:
+
+* A solver works out the best play in the background while you think
+* Every hand is kept: step through it again, see your odds at each point and what each decision was worth
+* Win odds, pot odds explained in plain words, hand rankings and a tutorial
+* Themes, card faces, chips, tables, fonts, sounds and colours, all yours to change
+* Rule presets, blinds, antes, clocks, buy-ins and how each CPU thinks
+* CPU players who talk back, from friendly to savage, or not at all
+
+There are no ads, no tracking and no purchases. The network is only used when you host or join a table nearby.

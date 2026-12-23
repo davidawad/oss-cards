@@ -1,0 +1,8 @@
+name: poker_core
+description: Pure poker rules. No I/O, no clock, no hidden randomness.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {cards: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

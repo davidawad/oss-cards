@@ -1,0 +1,8 @@
+.dart_tool/
+build/
+.flutter-plugins*
+*.iml
+.idea/
+.gradle/
+local.properties
+.nix/

@@ -1,0 +1,8 @@
+name: figgie_ai
+description: Exact goal-suit odds, card values, and CPU traders.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies: {figgie_core: any}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

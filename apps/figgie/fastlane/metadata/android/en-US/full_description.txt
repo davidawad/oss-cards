@@ -1,0 +1,11 @@
+Four suits, four minutes, one of them pays. Buy and sell cards with everyone at once and work out which suit is the goal before the round ends.
+
+* CPU traders with different styles and strengths
+* Play live or in turns, alone, on one phone, or with others on the same network
+* Three layouts for the market, a ticker of every trade, and the full order book
+* A report after each round: your profit trade by trade, and what the cards were telling you
+* A tutorial, a rulebook, themes, sounds and rule presets
+
+There are no ads, no accounts, no tracking and no real money. The network is only used when you host or join a table nearby.
+
+Market Suits is an independent version of Figgie, a game invented at Jane Street. It is not made or endorsed by them.

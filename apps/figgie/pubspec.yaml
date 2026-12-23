@@ -1,0 +1,23 @@
+name: four_suits
+description: "Offline Figgie for people, CPUs and agents."
+publish_to: 'none'
+version: 0.3.0+3
+resolution: workspace
+environment:
+  sdk: ^3.11.0
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cards: any
+  figgie_ai: any
+  figgie_core: any
+  figgie_room: any
+  game_config: any
+  table_kit: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

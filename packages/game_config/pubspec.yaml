@@ -1,0 +1,7 @@
+name: game_config
+description: One typed key table, packs, and a validated user file. Shared by every game.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dev_dependencies: {test: ^1.25.0, lints: ^6.0.0}

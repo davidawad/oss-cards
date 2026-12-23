@@ -1,0 +1,17 @@
+name: cardroom_workspace
+publish_to: none
+environment: {sdk: ^3.11.0}
+workspace:
+  - packages/cards
+  - packages/game_config
+  - packages/game_room
+  - packages/table_sound
+  - packages/table_kit
+  - packages/poker_core
+  - packages/poker_ai
+  - packages/poker_room
+  - apps/poker
+  - packages/figgie_core
+  - packages/figgie_ai
+  - packages/figgie_room
+  - apps/figgie

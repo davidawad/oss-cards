@@ -1,0 +1,42 @@
+name: table_kit
+description: The look and shell of every cardroom app - themes, cards, settings, joining.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment: {sdk: ^3.11.0}
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  path_provider: ^2.1.5
+  cards: any
+  game_config: any
+  game_room: any
+  table_sound: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  assets:
+    - assets/themes/
+    - assets/fonts/
+  fonts:
+    - family: Manrope
+      fonts: [{asset: assets/fonts/Manrope.ttf}]
+    - family: Fraunces
+      fonts: [{asset: assets/fonts/Fraunces.ttf}]
+    - family: Plex Mono
+      fonts: [{asset: assets/fonts/IBMPlexMono-Medium.ttf}]
+    - family: Nunito
+      fonts: [{asset: assets/fonts/Nunito.ttf}]
+    - family: Space Grotesk
+      fonts: [{asset: assets/fonts/SpaceGrotesk.ttf}]
+    - family: Atkinson
+      fonts: [{asset: assets/fonts/Atkinson.ttf}]
+    - family: Lora
+      fonts: [{asset: assets/fonts/Lora.ttf}]
+    - family: Bitter
+      fonts: [{asset: assets/fonts/Bitter.ttf}]
+    - family: Playfair
+      fonts: [{asset: assets/fonts/PlayfairDisplay.ttf}]

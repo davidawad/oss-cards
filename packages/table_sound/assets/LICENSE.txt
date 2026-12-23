@@ -1,0 +1,7 @@
+Recorded sounds (cardSlide, cardPlace, cardShove, cardFan, shuffle, chipLay, chipsStack, chipsToss, chipsScoop, dice,
+chime, ding, glass, question, bong, click, buzz, fanfare):
+  Casino Audio, Interface Sounds and Music Jingles by Kenney, www.kenney.nl
+  Creative Commons Zero (CC0), http://creativecommons.org/publicdomain/zero/1.0/
+  Fetched, trimmed and levelled by tool/get_sounds.sh.
+
+Synthetic sounds (names starting wood, soft or retro): made by tool/make_sounds.py, also released as CC0.
