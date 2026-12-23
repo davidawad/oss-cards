@@ -14,6 +14,8 @@ small "$tmp/poker/rulebook-hands.png" poker-hands
 small "$tmp/figgie/market-night.png" market
 small "$tmp/figgie/reveal-night.png" market-reveal
 small "$tmp/figgie/report-prices.png" market-report
+i=(); for t in neon speakeasy sakura terminal desert jungle; do i+=(-i "$tmp/poker/table-$t.png"); done
+ffmpeg -hide_banner -loglevel error -y "${i[@]}" -filter_complex "hstack=inputs=6,scale=1236:-1" -pix_fmt rgb24 "$out/themes.png"
 ffmpeg -hide_banner -loglevel error -y -i "$out/poker-table.png" -i "$out/market.png" \
   -filter_complex "[0]pad=iw+16:ih:0:0:0x0C0F12[a];[a][1]hstack" -pix_fmt rgb24 "$out/hero.png"
 store() { dir=apps/$1/fastlane/metadata/android/en-US/images/phoneScreenshots; shift; rm -f "$dir"/*.png; n=1

@@ -11,6 +11,14 @@ import 'presets.dart';
 import 'skin.dart';
 import 'sounds.dart';
 
+/// Themes that ship with the app, in the order they are offered. Each is a file
+/// in assets/themes.
+const builtInThemes = [
+  'night', 'paper', 'felt', 'dusk', 'mono', 'neon', 'speakeasy', 'saloon', //
+  'riverboat', 'monaco', 'lacquer', 'sakura', 'terminal', 'arcade', 'glacier',
+  'sunset', 'desert', 'ink', 'jungle', 'midnight', 'royal',
+];
+
 /// What every app keeps: settings, themes, and extra data of its own.
 abstract class Shell extends ChangeNotifier {
   Shell(this.schema, this._dir) : config = Config(schema);
@@ -66,7 +74,7 @@ abstract class Shell extends ChangeNotifier {
     final night = Skin.parse(
         'night', await rootBundle.loadString('$_builtIn/night.json'));
     skins['night'] = night;
-    for (final id in ['paper', 'felt', 'dusk', 'mono']) {
+    for (final id in builtInThemes.skip(1)) {
       skins[id] = Skin.parse(id, await rootBundle.loadString('$_builtIn/$id.json'),
           base: night);
     }

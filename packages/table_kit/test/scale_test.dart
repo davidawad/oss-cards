@@ -40,6 +40,34 @@ void main() {
     }
   });
 
+  test('every theme that ships is listed, complete and readable', () {
+    final files = {
+      for (final f in Directory('assets/themes').listSync().whereType<File>())
+        f.uri.pathSegments.last.replaceAll('.json', '')
+    };
+    expect(files, builtInThemes.toSet());
+    final names = <String>{};
+    for (final id in builtInThemes) {
+      final s = Skin.parse(
+          id, File('assets/themes/$id.json').readAsStringSync(), base: night);
+      expect(names.add(s.label), isTrue, reason: '${s.label} twice');
+      void reads(Color a, Color b, double want, String what) =>
+          expect(contrast(a, b), greaterThanOrEqualTo(want), reason: '$id: $what');
+      for (final under in [s.bg, s.surface, s.raised]) {
+        reads(s.text, under, 7, 'text');
+        reads(s.dim, under, 3.4, 'quiet text');
+      }
+      reads(s.onAccent, s.accent, 4.5, 'text on accent');
+      reads(s.accent, s.bg, 3, 'accent');
+      for (final k in ['red', 'black', 'green', 'blue']) {
+        reads(s.color(k), s.color('card'), 3, '$k suit');
+      }
+      reads(s.text, s.color('felt'), 4.5, 'text on the felt');
+      // Cards in a fan show only their left edge, so the suit must be there.
+      expect(s.deck, isNot('letter'), reason: id);
+    }
+  });
+
   test('a theme saved before the scale still opens', () {
     final old = Skin.parse(
         'mine', '{"label":"Mine","fold":"#5C7A99","call":"#5FA777","raise":"#D4694A","felt":"#204060"}',

@@ -25,6 +25,9 @@ Future<void> fonts() async {
     ('Manrope', 'Manrope.ttf'),
     ('Fraunces', 'Fraunces.ttf'),
     ('Plex Mono', 'IBMPlexMono-Medium.ttf'),
+    ('Nunito', 'Nunito.ttf'), ('Space Grotesk', 'SpaceGrotesk.ttf'), //
+    ('Atkinson', 'Atkinson.ttf'), ('Lora', 'Lora.ttf'),
+    ('Bitter', 'Bitter.ttf'), ('Playfair', 'PlayfairDisplay.ttf'),
   ]) {
     await (FontLoader('packages/table_kit/$family')
           ..addFont(rootBundle.load('packages/table_kit/assets/fonts/$file')))
@@ -165,7 +168,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
   }
 
-  for (final theme in ['night', 'paper', 'felt', 'dusk', 'mono']) {
+  for (final theme in builtInThemes) {
     testWidgets('home, market and reveal in $theme', (t) async {
       final app = await boot(t, {'look.theme': theme});
       await shoot(t, 'home-$theme');

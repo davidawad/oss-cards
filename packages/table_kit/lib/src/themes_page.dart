@@ -58,6 +58,11 @@ class ThemesPage extends StatelessWidget {
               onTap: () => app.set(key, f)),
       ]);
 
+  List<String> _shipped(bool dark) => [
+        for (final id in builtInThemes)
+          if (!app.userSkins.contains(id) && app.skins[id]?.dark == dark) id
+      ];
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: app,
@@ -77,12 +82,22 @@ class ThemesPage extends StatelessWidget {
             body: ListView(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
               children: [
-                Wrap(spacing: 10, runSpacing: 10, children: [
-                  for (final MapEntry(key: id, value: k) in app.skins.entries)
-                    ThemeTile(k,
-                        on: now == id, onTap: () => app.set('look.theme', id)),
-                ]),
-                const SizedBox(height: 26),
+                for (final (name, ids) in [
+                  ('Yours', app.userSkins.toList()),
+                  ('Dark', _shipped(true)),
+                  ('Light', _shipped(false)),
+                ])
+                  if (ids.isNotEmpty) ...[
+                    _heading(name, s),
+                    Wrap(spacing: 10, runSpacing: 10, children: [
+                      for (final id in ids)
+                        ThemeTile(app.skins[id]!,
+                            on: now == id,
+                            onTap: () => app.set('look.theme', id)),
+                    ]),
+                    const SizedBox(height: 20),
+                  ],
+                const SizedBox(height: 6),
                 _heading('Accent colour', s),
                 _Accents(app),
                 const SizedBox(height: 22),

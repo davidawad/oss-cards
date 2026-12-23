@@ -118,7 +118,7 @@ void main() {
     fail('never reached $street');
   }
 
-  for (final theme in ['night', 'paper', 'felt', 'dusk', 'mono']) {
+  for (final theme in builtInThemes) {
     testWidgets('home and table in $theme', (t) async {
       final app = await boot(t, {'look.theme': theme});
       await shoot(t, 'home-$theme');
@@ -637,7 +637,7 @@ void main() {
   }
 
   testWidgets('accent, fonts and table styles over any theme', (t) async {
-    final app = await boot(t, {}, size: const Size(412, 1500));
+    final app = await boot(t, {}, size: const Size(412, 2400));
     await t.tap(find.byTooltip('Themes'));
     await settle(t);
     await t.tap(find.bySemanticsLabel('Accent #4F8CFF'));

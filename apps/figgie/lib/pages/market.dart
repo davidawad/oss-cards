@@ -370,9 +370,11 @@ class MarketBoard extends StatelessWidget {
                               fontSize: 17,
                               color: m.gap == null ? s.dim : s.text)),
                       if (m.last case final p?)
-                        Text('last $p',
+                        FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('last $p',
                             textScaler: TextScaler.noScaling,
-                            style: TextStyle(fontSize: 10.5, color: s.dim)),
+                            style: TextStyle(fontSize: 10.5, color: s.dim))),
                     ]),
                   ),
                   cell(10, _Price(m, buying: true, height: h)),

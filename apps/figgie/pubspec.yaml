@@ -1,7 +1,7 @@
 name: four_suits
 description: "Offline Figgie for people, CPUs and agents."
 publish_to: 'none'
-version: 0.3.0+3
+version: 0.4.0+4
 resolution: workspace
 environment:
   sdk: ^3.11.0
